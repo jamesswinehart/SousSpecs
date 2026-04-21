@@ -1,0 +1,90 @@
+- !<AssetImportMetadata/bc08df93-2166-41d7-8f6e-32749d38eb29>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> ecf04cd4-d2fa-4b25-af6f-341c2086c572
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> ecf04cd4-d2fa-4b25-af6f-341c2086c572
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 04a84343-62bd-4c60-9c20-7176cbf52bfd
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/04a84343-62bd-4c60-9c20-7176cbf52bfd>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 29556dda-b992-49ad-afff-b0b56ff9a972
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    caption: false
+    captureRendMesh: false
+    chatGPT: false
+    circleObjs: false
+    cropRegion: false
+    dishImageEnlargedScaleMultiplier: false
+    dishImageMaterial: false
+    dishImageObjName: false
+    editorCamObj: false
+    emptyPlateImageSearchQuery: false
+    enableDishImageFromUrl: false
+    enableHoldPinchEnlarge: false
+    loadingObj: false
+    picAnchorObj: false
+    savedCardManagerObj: false
+    screenCropTexture: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - circleObjs: !<reference.SceneObject[]>
+        []
+      editorCamObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      picAnchorObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      loadingObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      captureRendMesh: !<reference.RenderMeshVisual> 00000000-0000-0000-0000-000000000000
+      screenCropTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      cropRegion: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      chatGPT: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      caption: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      dishImageObjName: DishImage
+      dishImageMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      enableDishImageFromUrl: true
+      emptyPlateImageSearchQuery: empty plate
+      dishImageEnlargedScaleMultiplier: !<float> 3.000000
+      enableHoldPinchEnlarge: true
+      savedCardManagerObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input SceneObject[] circleObjs"
+    - // @input SceneObject editorCamObj
+    - // @input SceneObject picAnchorObj
+    - // @input SceneObject loadingObj
+    - // @input Component.RenderMeshVisual captureRendMesh
+    - // @input Asset.Texture screenCropTexture
+    - // @input AssignableType cropRegion
+    - // @input AssignableType_1 chatGPT
+    - // @input AssignableType_2 caption
+    - '// @input string dishImageObjName = "DishImage"'
+    - // @input Asset.Material dishImageMaterial
+    - // @input bool enableDishImageFromUrl = true
+    - '// @input string emptyPlateImageSearchQuery = "empty plate"'
+    - // @input float dishImageEnlargedScaleMultiplier = 3
+    - // @input bool enableHoldPinchEnlarge = true
+    - // @input SceneObject savedCardManagerObj

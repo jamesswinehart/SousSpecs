@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/815ba8f6-e82b-4466-8242-ab10bf2acc7c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 344d3fe1-67b2-42e0-9267-515e04dcc21b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 344d3fe1-67b2-42e0-9267-515e04dcc21b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> f5714ced-820f-4d2f-8a82-bd05c89f5192
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/f5714ced-820f-4d2f-8a82-bd05c89f5192>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 91892821-4332-4b78-92fd-595fbe2fa5a9
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    dishImageMaterial: false
+    dishImageObj: false
+    dismissButton: false
+    textObj: false
+    tileObj: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - tileObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      textObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dishImageObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dishImageMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      dismissButton: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject tileObj
+    - // @input SceneObject textObj
+    - // @input SceneObject dishImageObj
+    - // @input Asset.Material dishImageMaterial
+    - // @input SceneObject dismissButton

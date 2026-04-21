@@ -1,0 +1,51 @@
+- !<AssetImportMetadata/bffefecb-df56-45f3-9398-cfdc2ae485ac>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 05ac8833-f697-4697-bf36-d7997216f658
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 05ac8833-f697-4697-bf36-d7997216f658
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 01ea3be3-ef4a-4870-9b0d-aa9304013a0d
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/01ea3be3-ef4a-4870-9b0d-aa9304013a0d>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 03ea8c68-901d-4a67-ab88-f65e7103143b
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObj: false
+    debugTextObj: false
+    savedCards: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - savedCards: !<reference.SceneObject[]>
+        []
+      cameraObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      debugTextObj: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input SceneObject[] savedCards"
+    - // @input SceneObject cameraObj
+    - // @input SceneObject debugTextObj
