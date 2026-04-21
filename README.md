@@ -1,90 +1,137 @@
-# Crop
+# SousSpecs
 
-[![SIK](https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?) [![Remote Service Gateway](https://img.shields.io/badge/Remote%20Service%20Gateway-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/overview) [![Experimental API](https://img.shields.io/badge/Experimental%20API-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis?) [![Text To Speech](https://img.shields.io/badge/Text%20To%20Speech-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/compatibility-list) [![Speech To Text](https://img.shields.io/badge/Speech%20To%20Text-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/compatibility-list) [![Camera Access](https://img.shields.io/badge/Camera%20Access-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/apis/camera-module?) [![AI Vision](https://img.shields.io/badge/AI%20Vision-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/compatability-list) [![LLM](https://img.shields.io/badge/LLM-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/compatibility-list) [![Vision](https://img.shields.io/badge/Vision-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/compatibility-list) [![Fetch](https://img.shields.io/badge/Fetch-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/apis/fetch?) [![Web View](https://img.shields.io/badge/Web%20View-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/apis/web-view?) [![Gesture Module](https://img.shields.io/badge/Gesture%20Module-Light%20Gray?color=D3D3D3)](https://developers.snap.com/spectacles/about-spectacles-features/apis/gesture-module?)
+SousSpecs is an AR menu assistant for Snap Spectacles. Point at a physical menu, scan a dish with a hand gesture, and instantly see the dish name, a brief description, and a real photo of it floating in your field of view — all powered by GPT-4o vision and a live image search backend.
 
-<img src="./README-ref/sample-list-crop-rounded-edges.gif" alt="crop" width="500" />
+> **NOTE**: This project will only work on the Spectacles platform. Extended Permissions mode must be enabled on device.
 
-## Overview
+---
 
-This sample projects shows how to "crop" the environment using hand gesture.
+## Features
 
-> **NOTE**:
-> This project will only work for the Spectacles platform.
+- **Menu scanning** — Pinch and drag your right hand over any menu item to draw a crop region. On release, the image is sent to GPT-4o which identifies the dish and returns its name and a short description.
+- **Live dish photos** — After identifying the dish, SousSpecs fetches a real photo via a Google Images backend and displays it in AR alongside the caption.
+- **Hold to enlarge** — Hold your right pinch on a visible dish image to zoom in for a closer look. Release to return to normal size.
+- **Save items** — Double tap your right pinch to save a dish card to your field of view. Up to 4 items can be saved at once, stacking in your FOV.
+- **Left hand dismiss** — Hold your left pinch to remove the most recently saved card. The X button on the card grows as you hold to confirm the action.
+- **Full-stack error messaging** — If all 4 save slots are full, a message appears prompting you to dismiss an item before saving another.
+- **Tutorial overlay** — An onboarding message appears on launch. Double tap your left pinch to toggle it on or off.
 
-## Design Guidelines
+---
 
-Designing Lenses for Spectacles offers all-new possibilities to rethink user interaction with digital spaces and the physical world.
-Get started using our [Design Guidelines](https://developers.snap.com/spectacles/best-practices/design-for-spectacles/introduction-to-spatial-design)
+## Gesture Reference
 
-## Prerequisites
+| Gesture | Action |
+|---|---|
+| Right pinch + drag | Scan a menu item |
+| Hold right pinch | Enlarge dish image |
+| Double tap right pinch | Save item to FOV |
+| Hold left pinch | Dismiss most recent saved item |
+| Double tap left pinch | Toggle tutorial overlay |
 
-- **Lens Studio**: v5.15.0+
-- **Spectacles OS Version**: v5.64+
-- **Spectacles App iOS**: v0.64+
-- **Spectacles App Android**: v0.64+
+---
 
-To update your Spectacles device and mobile app, please refer to this [guide](https://support.spectacles.com/hc/en-us/articles/30214953982740-Updating).
+## Requirements
 
-You can download the latest version of Lens Studio from [here](https://ar.snap.com/download?lang=en-US).
+- **Lens Studio** v5.15.0+
+- **Spectacles OS** v5.64+
+- **Spectacles App iOS/Android** v0.64+
+- **Node.js** v18+
+- A **SerpApi** API key (for image search)
+- An **OpenAI** API key (configured via Snap's Remote Service Gateway)
 
-The camera feature requires you to use Experimental APIs. Please see Experimental APIs for more details [here](https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis).
-
-Extended Permissions mode on device must be enabled for enabling some of the Spectacles APIs. Please see Extended Permissions for more details [here](https://developers.snap.com/spectacles/permission-privacy/extended-permissions).
+---
 
 ## Getting Started
 
-To obtain the project folder, you need to clone the repository.
+This project uses Git LFS for binary assets. Make sure you have Git LFS installed before cloning:
 
-> **IMPORTANT**:
-> This project uses Git Large Files Support (LFS). Downloading a zip file using the green button on Github
-> **will not work**. You must clone the project with a version of git that has LFS.
-> You can download Git LFS here: https://git-lfs.github.com/.
+```bash
+git lfs install
+git clone https://github.com/jamesswinehart/SousSpecs.git
+```
 
-## Initial Project Setup
+---
 
-In order to use this project and call Remote Service Gateway APIs, you need to:
+## Lens Studio Setup
 
-1. Install the Remote Service Gateway Token Generator plug-in from the Asset Browser
-2. Go to Window -> Remote Service Gateway Token
-3. Click "Generate Token"
-4. Copy paste the token into the "RemoteServiceGatewayCredentials" object in the Inspector
+1. Open **Lens Studio v5.15.0** or later
+2. Go to **File → Open Project** and select `SousSpecs_v4.esproj`
+3. Enable **Experimental APIs** — see [Experimental APIs](https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis)
+4. Enable **Extended Permissions** on your Spectacles device — see [Extended Permissions](https://developers.snap.com/spectacles/permission-privacy/extended-permissions)
 
-## Key Features
+### Remote Service Gateway
 
-The camera module allows access to the left or right camera texture on device. To align the image crop with either camera we can use the camera module to get intrinsics and pose (offset) of each camera. We can then create two virtual cameras underneath the main camera and set their respective physical properties. This way we can get camera space positions of objects in 3D space. This project uses those positions to update the screen crop texture accordingly.
+1. Install the **Remote Service Gateway Token Generator** plugin from the Asset Browser
+2. Go to **Window → Remote Service Gateway Token**
+3. Click **Generate Token**
+4. Paste the token into the `RemoteServiceGatewayCredentials` object in the Inspector
 
-There is CropRegion.ts that takes 4 SceneObjects and uses those for the corners of the crop. That could be used to crop a fixed area anchored to the hand or some fixed distance from the camera.
+### Inspector Configuration
 
-## Testing the Lens
+On the **`SavedCardManager`** component:
+- `savedCards` — assign the 4 `SavedCard` scene objects
+- `cameraObj` — assign the main camera scene object
+- `debugTextObj` — assign the `DebugText` scene object (tutorial overlay)
 
-### In Lens Studio Editor
+On each **`SavedCardBehavior`** component:
+- Assign `tileObj`, `textObj`, `dishImageObj`, `dishImageMaterial`, and `dismissButton`
 
-Use the interactive preview to move around and click the screen to test the cropping behavior and ChatGPT functionality.
+On the **`ChatGPT`** component:
+- Set `imageSearchBackendUrl` to your running backend URL (e.g. `http://localhost:8787/api/image-search`)
 
-### On Spectacles Device
+---
 
-Install the lens as normal and pinch both hands close together, pull your right hand diagonally down to size the capture window, release the pinch on both hands to send capture to ChatGPT.
+## Image Search Backend
 
-## Open AI Disclaimer
+The backend fetches dish photos via SerpApi's Google Images engine and proxies them to the Spectacles device.
 
-Ensure that you comply with OpenAI’s API usage policies and Spectacles’ terms of service when deploying this project.
+### 1. Install dependencies
+
+```bash
+cd menu-image-backend
+npm install
+```
+
+### 2. Configure environment variables
+
+Create a `.env` file inside `menu-image-backend/`:
+
+```
+SERPAPI_KEY=your_serpapi_key_here
+PORT=8787
+```
+
+### 3. Start the server
+
+```bash
+node server.js
+```
+
+You should see:
+
+```
+Image backend listening on 0.0.0.0:8787
+Local URL: http://localhost:8787
+```
+
+### 4. Connect to Lens Studio
+
+Set the `imageSearchBackendUrl` field on the `ChatGPT` component in the Inspector to:
+
+```
+http://localhost:8787/api/image-search
+```
+
+If deploying to a remote server, replace `localhost` with your server's public URL.
+
+---
+
+## OpenAI Disclaimer
+
+Ensure that you comply with [OpenAI's usage policies](https://openai.com/policies/usage-policies) and [Snap's terms of service](https://snap.com/en-US/terms) when deploying this project.
+
+---
 
 ## Support
 
-If you have any questions or need assistance, please don't hesitate to reach out. Our community is here to help, and you can connect with us and ask for support [here](https://www.reddit.com/r/Spectacles/). We look forward to hearing from you and are excited to assist you on your journey!
-
-## Contributing
-
-Feel free to provide improvements or suggestions or directly contributing via merge request. By sharing insights, you help everyone else build better Lenses.
-
----
-
-*Built with 👻 by the Spectacles team*  
-
----
-
-
-
-
-
- 
+Questions or feedback? Open an issue on [GitHub](https://github.com/jamesswinehart/SousSpecs/issues).
